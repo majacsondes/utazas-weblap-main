@@ -2,6 +2,8 @@ const express = require('express');
 const path = require('path');
 const bodyParser = require('body-parser');
 const session = require('express-session');
+const usersRoutes = require("./routes/users");
+
 
 // Route-ok importálása
 const adatbazisRoutes = require('./routes/adatbazis');
@@ -51,13 +53,32 @@ app.use('/adatbazis', adatbazisRoutes);
 app.use('/crud', crudRoutes);
 
 // Ideiglenes route-ok a hiányzó oldalakhoz
+
 app.get('/bejelentkezes', (req, res) => {
-    res.send('Bejelentkezés oldal - készülőben...');
-});
+    res.render('bejelentkezes', {  
+        title: 'Fiók', 
+        user: req.session.user, 
+        currentPage: 'bejelentkezes' })                     // need bejelentkezes.ejs here
+    });
+
 
 app.get('/regisztracio', (req, res) => {
-    res.send('Regisztráció oldal - készülőben...');
+        res.render('regisztracio', {  
+        title: 'Fiók', 
+        user: req.session.user, 
+        currentPage: 'regisztracio' })                     // need regisztracio.ejs here
+    });
+
+
+// Regisztráció
+
+app.get("/regisztracio", (req, res) => {
+    res.render("regisztracio");
 });
+
+
+app.use("/fiok", usersRoutes);
+
 
 app.get('/uzenetek', (req, res) => {
     res.send('Üzenetek oldal - készülőben...');
